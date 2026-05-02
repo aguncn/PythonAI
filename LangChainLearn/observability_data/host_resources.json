@@ -1,0 +1,434 @@
+[
+  {
+    "host_id": "H001",
+    "host_name": "trade-host-01",
+    "ip": "172.16.1.101",
+    "switch_id": "SW001",
+    "cpu_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 42.65,
+        "unit": "ms"
+      }
+    ],
+    "memory_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 59.14,
+        "unit": "ms"
+      }
+    ],
+    "disk_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 31.48,
+        "unit": "ms"
+      }
+    ],
+    "network_latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 31.32,
+        "unit": "ms"
+      }
+    ],
+    "network_loss": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 0.12,
+        "unit": "ms"
+      }
+    ],
+    "disk_io_util": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 24.25,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "host_id": "H002",
+    "host_name": "trade-host-02",
+    "ip": "172.16.1.102",
+    "switch_id": "SW001",
+    "cpu_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 33.52,
+        "unit": "ms"
+      }
+    ],
+    "memory_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 45.64,
+        "unit": "ms"
+      }
+    ],
+    "disk_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 25.62,
+        "unit": "ms"
+      }
+    ],
+    "network_latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 33.52,
+        "unit": "ms"
+      }
+    ],
+    "network_loss": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 0.14,
+        "unit": "ms"
+      }
+    ],
+    "disk_io_util": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 24.49,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "host_id": "H003",
+    "host_name": "market-host-01",
+    "ip": "172.16.1.103",
+    "switch_id": "SW002",
+    "cpu_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 40.72,
+        "unit": "ms"
+      }
+    ],
+    "memory_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 55.16,
+        "unit": "ms"
+      }
+    ],
+    "disk_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 25.81,
+        "unit": "ms"
+      }
+    ],
+    "network_latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 39.41,
+        "unit": "ms"
+      }
+    ],
+    "network_loss": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 0.29,
+        "unit": "ms"
+      }
+    ],
+    "disk_io_util": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 21.46,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "host_id": "H004",
+    "host_name": "risk-host-01",
+    "ip": "172.16.1.104",
+    "switch_id": "SW002",
+    "cpu_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 42.25,
+        "unit": "ms"
+      }
+    ],
+    "memory_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 40.19,
+        "unit": "ms"
+      }
+    ],
+    "disk_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 35.76,
+        "unit": "ms"
+      }
+    ],
+    "network_latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 25.05,
+        "unit": "ms"
+      }
+    ],
+    "network_loss": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 0.28,
+        "unit": "ms"
+      }
+    ],
+    "disk_io_util": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 22.04,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "host_id": "H005",
+    "host_name": "settle-host-01",
+    "ip": "172.16.1.105",
+    "switch_id": "SW003",
+    "cpu_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 49.3,
+        "unit": "ms"
+      }
+    ],
+    "memory_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 59.22,
+        "unit": "ms"
+      }
+    ],
+    "disk_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 20.25,
+        "unit": "ms"
+      }
+    ],
+    "network_latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 33.59,
+        "unit": "ms"
+      }
+    ],
+    "network_loss": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 0.12,
+        "unit": "ms"
+      }
+    ],
+    "disk_io_util": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 21.24,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "host_id": "H006",
+    "host_name": "db-master-01",
+    "ip": "172.16.2.101",
+    "switch_id": "SW003",
+    "cpu_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 41.92,
+        "unit": "ms"
+      }
+    ],
+    "memory_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 48.86,
+        "unit": "ms"
+      }
+    ],
+    "disk_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 35.65,
+        "unit": "ms"
+      }
+    ],
+    "network_latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 30.0,
+        "unit": "ms"
+      }
+    ],
+    "network_loss": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 0.11,
+        "unit": "ms"
+      }
+    ],
+    "disk_io_util": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 20.47,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "host_id": "H007",
+    "host_name": "db-slave-01",
+    "ip": "172.16.2.102",
+    "switch_id": "SW003",
+    "cpu_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 46.84,
+        "unit": "ms"
+      }
+    ],
+    "memory_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 42.8,
+        "unit": "ms"
+      }
+    ],
+    "disk_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 21.0,
+        "unit": "ms"
+      }
+    ],
+    "network_latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 37.66,
+        "unit": "ms"
+      }
+    ],
+    "network_loss": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 0.11,
+        "unit": "ms"
+      }
+    ],
+    "disk_io_util": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 31.92,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "host_id": "H008",
+    "host_name": "redis-master-01",
+    "ip": "172.16.2.103",
+    "switch_id": "SW004",
+    "cpu_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 43.14,
+        "unit": "ms"
+      }
+    ],
+    "memory_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 45.5,
+        "unit": "ms"
+      }
+    ],
+    "disk_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 20.49,
+        "unit": "ms"
+      }
+    ],
+    "network_latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 35.14,
+        "unit": "ms"
+      }
+    ],
+    "network_loss": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 0.2,
+        "unit": "ms"
+      }
+    ],
+    "disk_io_util": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 27.29,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "host_id": "H009",
+    "host_name": "redis-slave-01",
+    "ip": "172.16.2.104",
+    "switch_id": "SW004",
+    "cpu_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 49.84,
+        "unit": "ms"
+      }
+    ],
+    "memory_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 44.31,
+        "unit": "ms"
+      }
+    ],
+    "disk_usage": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 36.91,
+        "unit": "ms"
+      }
+    ],
+    "network_latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 24.74,
+        "unit": "ms"
+      }
+    ],
+    "network_loss": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 0.25,
+        "unit": "ms"
+      }
+    ],
+    "disk_io_util": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 15.51,
+        "unit": "ms"
+      }
+    ]
+  }
+]

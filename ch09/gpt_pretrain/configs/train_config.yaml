@@ -1,0 +1,20 @@
+# 训练超参数
+train:
+  device: "cpu"            # 训练设备（cpu/cuda/mps）
+  batch_size: 8             # 批次大小（根据显存调整）
+  gradient_accumulation_steps: 4  # 梯度累积（显存不足时增大）
+  learning_rate: 0.0005       # 初始学习率(5e-4)
+  warmup_steps: 1000        # 学习率预热步数
+  max_steps: 20          # 最大训练步数 原来是10000
+  weight_decay: 0.01        # 权重衰减（L2正则）
+  betas: [0.9, 0.999]       # AdamW优化器beta参数
+  eps: 0.00000001           # AdamW优化器eps参数(1e-8)
+  max_grad_norm: 1.0        # 梯度裁剪阈值
+
+  # 检查点/日志配置
+  checkpoint:
+    save_steps: 5          # 每N步保存检查点
+    load_checkpoint: ""       # 从指定检查点恢复（空=从头训练）
+  log:
+    log_steps: 10             # 每N步打印日志
+    log_file: "output/logs/pretrain.log"  # 日志保存路径

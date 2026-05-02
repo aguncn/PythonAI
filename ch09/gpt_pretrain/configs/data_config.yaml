@@ -1,0 +1,7 @@
+# 数据配置
+data:
+  raw_data_path: "data/raw/pre_train.jsonl"  # 语料路径（你的pre_train.jsonl）
+  tokenizer_name: "cl100k_base"              # 分词器（固定为cl100k_base）
+  max_seq_len: 256                           # 与模型max_seq_len一致
+  shuffle: True                              # 是否打乱数据
+  num_workers: 0                             # 数据加载线程（Windows设0）

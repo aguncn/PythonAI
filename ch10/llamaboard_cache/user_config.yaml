@@ -1,0 +1,6 @@
+cache_dir: null
+hub_name: modelscope
+lang: zh
+last_model: Qwen3-0.6B-Base
+path_dict:
+  Qwen3-0.6B-Base: D:\book\PythonAI\Code\ch10\Qwen3-0.6B

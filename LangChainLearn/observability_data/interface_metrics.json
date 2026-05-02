@@ -1,0 +1,164 @@
+[
+  {
+    "service_id": "S001",
+    "service_name": "trade-core",
+    "ip": "172.16.0.101",
+    "time_window": "1min",
+    "request_count": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 510.64,
+        "unit": "ms"
+      }
+    ],
+    "latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 119.61,
+        "unit": "ms"
+      }
+    ],
+    "success_rate": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 99.78,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "service_id": "S002",
+    "service_name": "market-data",
+    "ip": "172.16.0.103",
+    "time_window": "1min",
+    "request_count": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 503.09,
+        "unit": "ms"
+      }
+    ],
+    "latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 113.4,
+        "unit": "ms"
+      }
+    ],
+    "success_rate": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 99.88,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "service_id": "S003",
+    "service_name": "risk-control",
+    "ip": "172.16.0.105",
+    "time_window": "1min",
+    "request_count": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 508.05,
+        "unit": "ms"
+      }
+    ],
+    "latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 106.25,
+        "unit": "ms"
+      }
+    ],
+    "success_rate": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 99.87,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "service_id": "S004",
+    "service_name": "settlement",
+    "ip": "172.16.0.106",
+    "time_window": "1min",
+    "request_count": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 518.01,
+        "unit": "ms"
+      }
+    ],
+    "latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 113.78,
+        "unit": "ms"
+      }
+    ],
+    "success_rate": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 99.14,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "service_id": "S005",
+    "service_name": "mysql-cluster",
+    "ip": "172.16.0.202",
+    "time_window": "1min",
+    "request_count": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 517.42,
+        "unit": "ms"
+      }
+    ],
+    "latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 111.29,
+        "unit": "ms"
+      }
+    ],
+    "success_rate": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 99.56,
+        "unit": "ms"
+      }
+    ]
+  },
+  {
+    "service_id": "S006",
+    "service_name": "redis-cache",
+    "ip": "172.16.0.203",
+    "time_window": "1min",
+    "request_count": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 509.73,
+        "unit": "ms"
+      }
+    ],
+    "latency": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 106.17,
+        "unit": "ms"
+      }
+    ],
+    "success_rate": [
+      {
+        "timestamp": "2026-01-25T09:34:16.773566",
+        "value": 99.99,
+        "unit": "ms"
+      }
+    ]
+  }
+]

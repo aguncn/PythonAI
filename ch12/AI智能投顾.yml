@@ -1,0 +1,324 @@
+app:
+  description: AI智能投顾
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: AI智能投顾
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.9
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1769140341682-source-1769140360869-target
+      source: '1769140341682'
+      sourceHandle: source
+      target: '1769140360869'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1769140360869-source-1769140379454-target
+      source: '1769140360869'
+      sourceHandle: source
+      target: '1769140379454'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1769140379454-source-1769140402479-target
+      source: '1769140379454'
+      sourceHandle: source
+      target: '1769140402479'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1769140402479-source-1769143987792-target
+      source: '1769140402479'
+      sourceHandle: source
+      target: '1769143987792'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: portfolio_csv
+          max_length: 480
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: portfolio_csv
+      height: 108
+      id: '1769140341682'
+      position:
+        x: 16
+        y: 39
+      positionAbsolute:
+        x: 16
+        y: 39
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        method: get
+        params: 'symbol:AAPL
+
+          interval:1day
+
+          outputsize:30
+
+          apikey:5ddxxxxxxxxxxxxxxxxxxxxxxc0ce'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求
+        type: http-request
+        url: https://api.twelvedata.com/time_series
+        variables: []
+      height: 137
+      id: '1769140360869'
+      position:
+        x: 299
+        y: 60
+      positionAbsolute:
+        x: 299
+        y: 60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(api_response, portfolio_csv):\n    import json\n\n    # ---\
+          \ 1. 处理市场数据 ---\n    try:\n        data = json.loads(api_response)\n   \
+          \     if \"values\" not in data:\n            return {\"kline_text\": \"\
+          API无数据\", \"portfolio_status\": \"无法计算\"}\n\n        raw_list = data[\"\
+          values\"]\n        # 获取最新现价\n        current_price = float(raw_list[0]['close'])\n\
+          \        current_date = raw_list[0]['datetime']\n\n        # 生成K线CSV (取最近30天)\n\
+          \        kline_text = \"Date,Open,High,Low,Close,Volume\\n\"\n        for\
+          \ item in raw_list[:30]: \n            kline_text += f\"{item['datetime']},\
+          \ {item['open']}, {item['high']}, {item['low']}, {item['close']}, {item['volume']}\\\
+          n\"\n\n    except Exception as e:\n        return {\"kline_text\": f\"市场数据错误:\
+          \ {str(e)}\", \"portfolio_status\": \"无法获取行情\"}\n\n    # --- 2. 解析多行持仓数据\
+          \ ---\n    total_cost = 0.0\n    total_qty = 0.0\n    details_text = \"\"\
+          \n\n    try:\n        # 兼容中文逗号，处理换行符\n        cleaned_csv = portfolio_csv.replace('，',\
+          \ ',')\n        lines = cleaned_csv.strip().splitlines()\n\n        for\
+          \ line in lines:\n            if not line.strip(): continue\n          \
+          \  parts = line.split(',')\n\n            if len(parts) >= 3:\n        \
+          \        p_date = parts[0].strip()\n                p_price = float(parts[1].strip())\n\
+          \                p_qty = float(parts[2].strip())\n\n                cost\
+          \ = p_price * p_qty\n                total_cost += cost\n              \
+          \  total_qty += p_qty\n\n                # 单笔盈亏计算\n                item_profit\
+          \ = (current_price - p_price) * p_qty\n                icon = \"\U0001F7E2\
+          \" if item_profit > 0 else \"\U0001F534\"\n                details_text\
+          \ += f\"- {p_date} 买入: ${p_price} x {p_qty}股 | 盈亏: {icon} {item_profit:.1f}\\\
+          n\"\n\n        # 汇总\n        if total_qty > 0:\n            avg_price =\
+          \ total_cost / total_qty\n            total_pl = (current_price * total_qty)\
+          \ - total_cost\n            pl_rate = (total_pl / total_cost) * 100\n  \
+          \          status = \"\U0001F389 盈利\" if total_pl > 0 else \"\U0001F62D\
+          \ 亏损\"\n\n            summary = (\n                f\"【当前行情】现价: ${current_price}\\\
+          n\"\n                f\"【账户总览】持仓: {total_qty}股 | 均价: ${avg_price:.2f}\\\
+          n\"\n                f\"【浮动盈亏】{status} ${total_pl:.2f} ({pl_rate:.2f}%)\\\
+          n\"\n                f\"【明细】\\n{details_text}\"\n            )\n       \
+          \ else:\n            summary = \"无有效持仓数据\"\n\n    except Exception as e:\n\
+          \        summary = f\"计算出错: {str(e)}\"\n\n    return {\n        \"kline_text\"\
+          : kline_text,\n        \"portfolio_status\": summary\n    }"
+        code_language: python3
+        outputs:
+          kline_text:
+            children: null
+            type: string
+          portfolio_status:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1769140360869'
+          - body
+          value_type: string
+          variable: api_response
+        - value_selector:
+          - '1769140341682'
+          - portfolio_csv
+          value_type: string
+          variable: portfolio_csv
+      height: 51
+      id: '1769140379454'
+      position:
+        x: 408
+        y: 281
+      positionAbsolute:
+        x: 408
+        y: 281
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769140379454'
+          - kline_text
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 39b628d8-e091-4da3-b21d-fbf764e8e171
+          role: system
+          text: "# Role\n你是一位拥有20年经验的华尔街交易员，擅长结合技术面与持仓心理分析。\n\n# Data\n1. **市场走势 (30日K线)**:\n\
+            {{#1769140379454.kline_text#}}\n2. **用户账户实况**:\n{{#1769140379454.portfolio_status#}}\n\
+            \n# Task\n请基于用户的**持仓均价**和**当前技术形态**进行分析：\n\n1. **账户诊断**：\n   用户目前是被套还是盈利？持仓均价是构成了支撑还是阻力？\n\
+            \   分析用户的加仓行为是否合理（如：是否在下跌趋势中盲目补仓？）。\n\n2. **技术面分析**：\n   简述当前趋势（上涨/下跌/盘整），指出关键点位。\n\
+            \n3. **操作建议 (Action Item)**：\n   - **若被套**：是应该割肉离场，还是利用反弹做T降低成本？\n   -\
+            \ **若盈利**：是止盈落袋，还是继续持有博取主升浪？\n\n请给出明确的买卖持有建议。"
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1769140402479'
+      position:
+        x: 308
+        y: 415.851301645003
+      positionAbsolute:
+        x: 308
+        y: 415.851301645003
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1769140402479'
+          - text
+          value_type: string
+          variable: text
+        - value_selector:
+          - '1769140402479'
+          - reasoning_content
+          value_type: string
+          variable: reasoning_content
+        selected: false
+        title: 输出
+        type: end
+      height: 114
+      id: '1769143987792'
+      position:
+        x: 657.0966325548786
+        y: 415.851301645003
+      positionAbsolute:
+        x: 657.0966325548786
+        y: 415.851301645003
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 41.58726679528809
+      y: -22.859469757107377
+      zoom: 1.148698354997035
+  rag_pipeline_variables: []

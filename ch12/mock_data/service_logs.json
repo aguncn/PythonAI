@@ -1,0 +1,65 @@
+[
+  {
+    "log_id": "LOG_001",
+    "service_id": "SVC_DB_TRADE_001",
+    "ip": "10.10.1.20",
+    "log_time": "2026-01-26 09:57:30",
+    "log_level": "ERROR",
+    "log_content": "执行SQL: SELECT * FROM trade_order WHERE user_id = ? 耗时3000ms，未命中索引 idx_trade_order_user_id",
+    "trace_id": "TRACE_20260126_001"
+  },
+  {
+    "log_id": "LOG_002",
+    "service_id": "SVC_DB_TRADE_001",
+    "ip": "10.10.1.20",
+    "log_time": "2026-01-26 09:55:00",
+    "log_level": "WARN",
+    "log_content": "用户admin执行DROP INDEX idx_trade_order_user_id ON trade_order; 语句成功",
+    "trace_id": "TRACE_20260126_001"
+  },
+  {
+    "log_id": "LOG_003",
+    "service_id": "SVC_MARKET_001",
+    "ip": "10.10.2.30",
+    "log_time": "2026-01-26 10:05:00",
+    "log_level": "ERROR",
+    "log_content": "宿主机host-market-01磁盘IO 100%，进程java占用CPU 90%，网络接口eth0中断",
+    "trace_id": "TRACE_20260126_002"
+  },
+  {
+    "log_id": "LOG_004",
+    "service_id": "SVC_MARKET_001",
+    "ip": "10.10.2.31",
+    "log_time": "2026-01-26 10:06:00",
+    "log_level": "ERROR",
+    "log_content": "虚拟机无法连接宿主机10.10.2.30，行情数据推送失败",
+    "trace_id": "TRACE_20260126_002"
+  },
+  {
+    "log_id": "LOG_005",
+    "service_id": "SVC_PAY_001",
+    "ip": "10.10.3.40",
+    "log_time": "2026-01-26 10:10:00",
+    "log_level": "ERROR",
+    "log_content": "Pod pay-service-789f7d6589-2x78j抛出异常：Could not get JDBC Connection; pool exhausted",
+    "trace_id": "TRACE_20260126_003"
+  },
+  {
+    "log_id": "LOG_006",
+    "service_id": "SVC_PAY_001",
+    "ip": "10.10.3.40",
+    "log_time": "2026-01-26 10:09:00",
+    "log_level": "WARN",
+    "log_content": "数据库连接池使用率90%，慢查询导致连接未释放",
+    "trace_id": "TRACE_20260126_003"
+  },
+  {
+    "log_id": "LOG_007",
+    "service_id": "SVC_TRADE_001",
+    "ip": "10.10.1.10",
+    "log_time": "2026-01-26 09:00:00",
+    "log_level": "INFO",
+    "log_content": "接口/api/trade/order处理请求成功，耗时45ms",
+    "trace_id": "TRACE_20260126_004"
+  }
+]

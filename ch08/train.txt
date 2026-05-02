@@ -1,0 +1,2 @@
+随着自然语言处理(NLP)技术的不断发展，构建一个高效、易于使用的现代 NLP 开发环境变得越来越重要。为了实现这一目标，我们可以利用 transformers 库，这是一个由 Hugging Face 开发的非常流行的 NLP 库，它包含了许多预训练的模型和实用工具，可以帮助我们轻松地构建 NLP 应用程序。本文将介绍如何围绕 transformers 构建一个现代 NLP 开发环境。
+现在我们可以开始使用 Jupyter Notebook 构建现代 NLP 开发环境。首先，打开命令行或终端，然后运行以下命令以启动 Jupyter Notebook：

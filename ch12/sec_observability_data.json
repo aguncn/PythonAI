@@ -1,0 +1,154 @@
+{
+  "key_urls": [
+    {
+      "url": "https://trade.xxxsec.com/api/entrust",
+      "status": "503",
+      "response_time": 2500,
+      "desc": "委托交易接口（投资者下单核心入口）"
+    },
+    {
+      "url": "https://market.xxxsec.com/api/quote",
+      "status": "200",
+      "response_time": 150,
+      "desc": "实时行情推送接口"
+    },
+    {
+      "url": "https://clear.xxxsec.com/api/settle",
+      "status": "200",
+      "response_time": 300,
+      "desc": "清算交收接口"
+    }
+  ],
+  "api_metrics": [
+    {
+      "api": "/api/entrust",
+      "request_count": 8500,
+      "success_rate": 0.28,
+      "latency_p95": 2200,
+      "timestamp": "2025-06-10 09:35:00",
+      "desc": "开盘后委托高峰，成功率骤降"
+    },
+    {
+      "api": "/api/quote",
+      "request_count": 50000,
+      "success_rate": 0.9998,
+      "latency_p95": 180,
+      "timestamp": "2025-06-10 09:35:00",
+      "desc": "行情接口运行正常"
+    },
+    {
+      "api": "/api/settle",
+      "request_count": 1200,
+      "success_rate": 0.999,
+      "latency_p95": 350,
+      "timestamp": "2025-06-10 09:35:00",
+      "desc": "清算接口运行正常"
+    }
+  ],
+  "service_logs": [
+    {
+      "pod_name": "trade-service-6f87d5c4b8-9xw2z",
+      "log_level": "ERROR",
+      "content": "Database connection pool exhausted, max connections 200 reached",
+      "timestamp": "2025-06-10 09:32:15",
+      "thread": "pool-2-thread-10",
+      "desc": "交易服务连接行情数据库超时"
+    },
+    {
+      "pod_name": "trade-service-6f87d5c4b8-9xw2z",
+      "log_level": "WARN",
+      "content": "Slow SQL: SELECT * FROM entrust_order WHERE client_id = ? AND trade_date = '20250610' (cost 3800ms)",
+      "timestamp": "2025-06-10 09:30:45",
+      "thread": "pool-2-thread-5",
+      "desc": "委托订单查询SQL无索引，全表扫描"
+    },
+    {
+      "pod_name": "schedule-service-7c98f4d2a1-3y5t7",
+      "log_level": "ERROR",
+      "content": "Scheduler instance [instance-02] is offline, task [order_sync] stopped",
+      "timestamp": "2025-06-10 09:25:00",
+      "thread": "main",
+      "desc": "订单同步调度实例宕机"
+    }
+  ],
+  "host_metrics": [
+    {
+      "host_ip": "172.16.10.201",
+      "host_name": "trade-host-01",
+      "cpu_usage": 88,
+      "mem_usage": 82,
+      "disk_io_read": 1200,
+      "disk_io_write": 800,
+      "timestamp": "2025-06-10 09:35:00",
+      "desc": "交易服务宿主机CPU飙升"
+    },
+    {
+      "host_ip": "172.16.10.202",
+      "host_name": "market-host-01",
+      "cpu_usage": 45,
+      "mem_usage": 55,
+      "disk_io_read": 3000,
+      "disk_io_write": 500,
+      "timestamp": "2025-06-10 09:35:00",
+      "desc": "行情服务宿主机资源正常"
+    },
+    {
+      "host_ip": "172.16.20.101",
+      "host_name": "db-host-01",
+      "cpu_usage": 92,
+      "mem_usage": 78,
+      "disk_io_read": 5000,
+      "disk_io_write": 2000,
+      "timestamp": "2025-06-10 09:35:00",
+      "desc": "行情数据库主机CPU耗尽"
+    }
+  ],
+  "trace_data": [
+    {
+      "trace_id": "trace-sec-20250610-12345",
+      "span_id": "span-67890",
+      "service": "trade-service",
+      "child_service": "quote-db",
+      "duration": 3500,
+      "status": "ERROR",
+      "error_msg": "connection timeout",
+      "desc": "交易服务调用行情数据库超时"
+    },
+    {
+      "trace_id": "trace-sec-20250610-12346",
+      "span_id": "span-67891",
+      "service": "gateway-service",
+      "child_service": "trade-service",
+      "duration": 2800,
+      "status": "ERROR",
+      "error_msg": "upstream service unavailable",
+      "desc": "网关调用交易服务失败"
+    }
+  ],
+  "alerts": [
+    {
+      "alert_id": "alert-sec-p0-001",
+      "alert_name": "PodNotReady",
+      "resource": "trade-service-6f87d5c4b8-9xw2z",
+      "severity": "P0",
+      "timestamp": "2025-06-10 09:33:00",
+      "desc": "交易服务Pod异常，影响投资者下单"
+    },
+    {
+      "alert_id": "alert-sec-p0-002",
+      "alert_name": "ApiSuccessRateDrop",
+      "resource": "/api/entrust",
+      "severity": "P0",
+      "timestamp": "2025-06-10 09:35:00",
+      "desc": "委托接口成功率低于30%，触发熔断"
+    },
+    {
+      "alert_id": "alert-sec-p1-001",
+      "alert_name": "DbCpuHigh",
+      "resource": "quote-db",
+      "severity": "P1",
+      "timestamp": "2025-06-10 09:28:00",
+      "desc": "行情数据库CPU使用率超过90%"
+    }
+  ]
+}

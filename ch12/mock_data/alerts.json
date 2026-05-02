@@ -1,0 +1,62 @@
+[
+  {
+    "alert_id": "ALERT_001",
+    "alert_name": "核心交易接口响应时延突增",
+    "service_id": "SVC_TRADE_001",
+    "service_name": "核心交易服务",
+    "ip": "10.10.1.10",
+    "cluster_id": "CLUSTER_TRADE_001",
+    "trace_id": "TRACE_20260126_001",
+    "alert_time": "2026-01-26 10:00:00",
+    "alert_level": "CRITICAL",
+    "alert_content": "核心交易接口/api/trade/order响应时延从50ms升至5000ms，成功率从99.9%降至80%"
+  },
+  {
+    "alert_id": "ALERT_002",
+    "alert_name": "数据库查询耗时超限",
+    "service_id": "SVC_DB_TRADE_001",
+    "service_name": "交易数据库服务",
+    "ip": "10.10.1.20",
+    "cluster_id": "CLUSTER_DB_TRADE_001",
+    "trace_id": "TRACE_20260126_001",
+    "alert_time": "2026-01-26 09:58:00",
+    "alert_level": "CRITICAL",
+    "alert_content": "trade_order表查询耗时从10ms升至3000ms，数据库连接池使用率95%"
+  },
+  {
+    "alert_id": "ALERT_003",
+    "alert_name": "宿主机CPU使用率100%且网络中断",
+    "service_id": "SVC_MARKET_001",
+    "service_name": "行情推送服务",
+    "ip": "10.10.2.30",
+    "cluster_id": "CLUSTER_MARKET_001",
+    "trace_id": "TRACE_20260126_002",
+    "alert_time": "2026-01-26 10:05:00",
+    "alert_level": "CRITICAL",
+    "alert_content": "宿主机host-market-01（10.10.2.30）CPU使用率100%，网络丢包率90%，虚拟机10.10.2.31/32失联"
+  },
+  {
+    "alert_id": "ALERT_004",
+    "alert_name": "K8s Pod状态非Ready",
+    "service_id": "SVC_PAY_001",
+    "service_name": "支付清算服务",
+    "ip": "10.10.3.40",
+    "cluster_id": "CLUSTER_PAY_001",
+    "trace_id": "TRACE_20260126_003",
+    "alert_time": "2026-01-26 10:10:00",
+    "alert_level": "CRITICAL",
+    "alert_content": "pay-service-789f7d6589-2x78j Pod状态CrashLoopBackOff，数据库连接池满（最大100，已用100）"
+  },
+  {
+    "alert_id": "ALERT_005",
+    "alert_name": "无异常告警",
+    "service_id": "SVC_TRADE_001",
+    "service_name": "核心交易服务",
+    "ip": "10.10.1.10",
+    "cluster_id": "CLUSTER_TRADE_001",
+    "trace_id": "TRACE_20260126_004",
+    "alert_time": "2026-01-26 09:00:00",
+    "alert_level": "INFO",
+    "alert_content": "核心交易接口运行正常，时延50ms，成功率99.9%"
+  }
+]

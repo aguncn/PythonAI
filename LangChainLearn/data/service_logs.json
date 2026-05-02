@@ -1,0 +1,19 @@
+[
+  {
+    "log_id": "LOG_001",
+    "service_id": "SVC_DB_TRADE_001",
+    "ip": "10.10.1.20",
+    "log_time": "2026-01-26 09:57:30",
+    "log_level": "ERROR",
+    "log_content": "执行SQL: SELECT * FROM trade_order WHERE user_id = ? 耗时3000ms，未命中索引 idx_trade_order_user_id",
+    "trace_id": "TRACE_20260126_001"
+  },
+  {
+    "log_id": "LOG_002",
+    "service_id": "SVC_DB_TRADE_001",
+    "ip": "10.10.1.20",
+    "log_time": "2026-01-26 09:55:00",
+    "log_level": "WARN",
+    "log_content": "用户admin执行DROP INDEX idx_trade_order_user_id ON trade_order; 语句成功"
+  }
+]

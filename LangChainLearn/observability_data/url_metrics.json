@@ -1,0 +1,211 @@
+[
+  {
+    "url": "/api/trade/order",
+    "service_id": "S001",
+    "service_name": "trade-core",
+    "ip": "172.16.0.102",
+    "timestamp": "2026-01-25T09:35:16.773566",
+    "status_code": 200,
+    "response_time_ms": 259.99,
+    "request_count": 945,
+    "business_domain": "交易核心"
+  },
+  {
+    "url": "/api/trade/cancel",
+    "service_id": "S001",
+    "service_name": "trade-core",
+    "ip": "172.16.0.102",
+    "timestamp": "2026-01-25T09:52:16.773566",
+    "status_code": 200,
+    "response_time_ms": 97.15,
+    "request_count": 836,
+    "business_domain": "交易核心"
+  },
+  {
+    "url": "/api/trade/query",
+    "service_id": "S001",
+    "service_name": "trade-core",
+    "ip": "172.16.0.102",
+    "timestamp": "2026-01-25T11:25:16.773566",
+    "status_code": 200,
+    "response_time_ms": 133.0,
+    "request_count": 421,
+    "business_domain": "交易核心"
+  },
+  {
+    "url": "/api/trade/settle",
+    "service_id": "S001",
+    "service_name": "trade-core",
+    "ip": "172.16.0.102",
+    "timestamp": "2026-01-25T10:32:16.773566",
+    "status_code": 200,
+    "response_time_ms": 132.42,
+    "request_count": 418,
+    "business_domain": "交易核心"
+  },
+  {
+    "url": "/api/market/quote",
+    "service_id": "S002",
+    "service_name": "market-data",
+    "ip": "172.16.0.103",
+    "timestamp": "2026-01-25T10:27:16.773566",
+    "status_code": 200,
+    "response_time_ms": 261.94,
+    "request_count": 153,
+    "business_domain": "行情服务"
+  },
+  {
+    "url": "/api/market/index",
+    "service_id": "S002",
+    "service_name": "market-data",
+    "ip": "172.16.0.103",
+    "timestamp": "2026-01-25T11:05:16.773566",
+    "status_code": 200,
+    "response_time_ms": 78.47,
+    "request_count": 370,
+    "business_domain": "行情服务"
+  },
+  {
+    "url": "/api/market/trend",
+    "service_id": "S002",
+    "service_name": "market-data",
+    "ip": "172.16.0.103",
+    "timestamp": "2026-01-25T10:23:16.773566",
+    "status_code": 200,
+    "response_time_ms": 194.76,
+    "request_count": 774,
+    "business_domain": "行情服务"
+  },
+  {
+    "url": "/api/risk/check",
+    "service_id": "S003",
+    "service_name": "risk-control",
+    "ip": "172.16.0.105",
+    "timestamp": "2026-01-25T09:51:16.773566",
+    "status_code": 200,
+    "response_time_ms": 157.14,
+    "request_count": 272,
+    "business_domain": "风控服务"
+  },
+  {
+    "url": "/api/risk/limit",
+    "service_id": "S003",
+    "service_name": "risk-control",
+    "ip": "172.16.0.105",
+    "timestamp": "2026-01-25T09:59:16.773566",
+    "status_code": 200,
+    "response_time_ms": 247.9,
+    "request_count": 799,
+    "business_domain": "风控服务"
+  },
+  {
+    "url": "/api/risk/alert",
+    "service_id": "S003",
+    "service_name": "risk-control",
+    "ip": "172.16.0.105",
+    "timestamp": "2026-01-25T10:15:16.773566",
+    "status_code": 200,
+    "response_time_ms": 166.93,
+    "request_count": 523,
+    "business_domain": "风控服务"
+  },
+  {
+    "url": "/api/settle/daily",
+    "service_id": "S004",
+    "service_name": "settlement",
+    "ip": "172.16.0.106",
+    "timestamp": "2026-01-25T10:28:16.773566",
+    "status_code": 200,
+    "response_time_ms": 142.74,
+    "request_count": 152,
+    "business_domain": "清算服务"
+  },
+  {
+    "url": "/api/settle/reconcile",
+    "service_id": "S004",
+    "service_name": "settlement",
+    "ip": "172.16.0.106",
+    "timestamp": "2026-01-25T11:03:16.773566",
+    "status_code": 200,
+    "response_time_ms": 171.29,
+    "request_count": 153,
+    "business_domain": "清算服务"
+  },
+  {
+    "url": "/api/settle/query",
+    "service_id": "S004",
+    "service_name": "settlement",
+    "ip": "172.16.0.106",
+    "timestamp": "2026-01-25T10:45:16.773566",
+    "status_code": 200,
+    "response_time_ms": 78.61,
+    "request_count": 169,
+    "business_domain": "清算服务"
+  },
+  {
+    "url": "/api/db/query",
+    "service_id": "S005",
+    "service_name": "mysql-cluster",
+    "ip": "172.16.0.201",
+    "timestamp": "2026-01-25T09:55:16.773566",
+    "status_code": 200,
+    "response_time_ms": 287.66,
+    "request_count": 196,
+    "business_domain": "核心数据库"
+  },
+  {
+    "url": "/api/db/write",
+    "service_id": "S005",
+    "service_name": "mysql-cluster",
+    "ip": "172.16.0.201",
+    "timestamp": "2026-01-25T11:19:16.773566",
+    "status_code": 200,
+    "response_time_ms": 272.09,
+    "request_count": 985,
+    "business_domain": "核心数据库"
+  },
+  {
+    "url": "/api/db/transaction",
+    "service_id": "S005",
+    "service_name": "mysql-cluster",
+    "ip": "172.16.0.201",
+    "timestamp": "2026-01-25T10:07:16.773566",
+    "status_code": 200,
+    "response_time_ms": 95.37,
+    "request_count": 916,
+    "business_domain": "核心数据库"
+  },
+  {
+    "url": "/api/cache/get",
+    "service_id": "S006",
+    "service_name": "redis-cache",
+    "ip": "172.16.0.204",
+    "timestamp": "2026-01-25T10:58:16.773566",
+    "status_code": 200,
+    "response_time_ms": 168.78,
+    "request_count": 491,
+    "business_domain": "缓存服务"
+  },
+  {
+    "url": "/api/cache/set",
+    "service_id": "S006",
+    "service_name": "redis-cache",
+    "ip": "172.16.0.204",
+    "timestamp": "2026-01-25T11:15:16.773566",
+    "status_code": 200,
+    "response_time_ms": 61.2,
+    "request_count": 193,
+    "business_domain": "缓存服务"
+  },
+  {
+    "url": "/api/cache/delete",
+    "service_id": "S006",
+    "service_name": "redis-cache",
+    "ip": "172.16.0.204",
+    "timestamp": "2026-01-25T11:21:16.773566",
+    "status_code": 200,
+    "response_time_ms": 199.74,
+    "request_count": 361,
+    "business_domain": "缓存服务"
+  }
+]

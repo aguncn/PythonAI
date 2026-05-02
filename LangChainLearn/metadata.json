@@ -1,0 +1,240 @@
+{
+  "services": [
+    {
+      "service_id": "S001",
+      "service_name": "trade-core",
+      "business_domain": "交易核心",
+      "ip_list": ["172.16.0.101", "172.16.0.102"],
+      "port": 8080,
+      "host_ids": ["H001", "H002"],
+      "dependency_services": ["S003", "S004", "S005"],
+      "critical_level": "P0",
+      "description": "负责股票、基金等交易下单、撤单、查询核心逻辑"
+    },
+    {
+      "service_id": "S002",
+      "service_name": "market-data",
+      "business_domain": "行情服务",
+      "ip_list": ["172.16.0.103", "172.16.0.104"],
+      "port": 8081,
+      "host_ids": ["H002", "H003"],
+      "dependency_services": ["S005"],
+      "critical_level": "P0",
+      "description": "提供实时行情、历史走势、指数数据查询"
+    },
+    {
+      "service_id": "S003",
+      "service_name": "risk-control",
+      "business_domain": "风控服务",
+      "ip_list": ["172.16.0.105"],
+      "port": 8082,
+      "host_ids": ["H004"],
+      "dependency_services": ["S005", "S006"],
+      "critical_level": "P0",
+      "description": "交易风险校验、额度控制、合规检查"
+    },
+    {
+      "service_id": "S004",
+      "service_name": "settlement",
+      "business_domain": "清算服务",
+      "ip_list": ["172.16.0.106"],
+      "port": 8083,
+      "host_ids": ["H005"],
+      "dependency_services": ["S005", "S006"],
+      "critical_level": "P1",
+      "description": "每日交易清算、资金对账、交割处理"
+    },
+    {
+      "service_id": "S005",
+      "service_name": "mysql-cluster",
+      "business_domain": "核心数据库",
+      "ip_list": ["172.16.0.201", "172.16.0.202"],
+      "port": 3306,
+      "host_ids": ["H006", "H007"],
+      "dependency_services": [],
+      "critical_level": "P0",
+      "description": "存储交易、用户、风控核心数据的MySQL集群"
+    },
+    {
+      "service_id": "S006",
+      "service_name": "redis-cache",
+      "business_domain": "缓存服务",
+      "ip_list": ["172.16.0.203", "172.16.0.204"],
+      "port": 6379,
+      "host_ids": ["H008", "H009"],
+      "dependency_services": [],
+      "critical_level": "P1",
+      "description": "缓存行情数据、用户会话、高频查询结果"
+    }
+  ],
+  "hosts": [
+    {
+      "host_id": "H001",
+      "host_name": "trade-host-01",
+      "ip": "172.16.1.101",
+      "switch_id": "SW001",
+      "vm_list": ["VM001", "VM002"],
+      "os": "CentOS 7.9",
+      "role": "交易服务节点",
+      "cpu_core": 32,
+      "memory_gb": 128,
+      "disk_tb": 20
+    },
+    {
+      "host_id": "H002",
+      "host_name": "trade-host-02",
+      "ip": "172.16.1.102",
+      "switch_id": "SW001",
+      "vm_list": ["VM003", "VM004"],
+      "os": "CentOS 7.9",
+      "role": "交易/行情混合节点",
+      "cpu_core": 32,
+      "memory_gb": 128,
+      "disk_tb": 20
+    },
+    {
+      "host_id": "H003",
+      "host_name": "market-host-01",
+      "ip": "172.16.1.103",
+      "switch_id": "SW002",
+      "vm_list": ["VM005"],
+      "os": "CentOS 7.9",
+      "role": "行情服务节点",
+      "cpu_core": 16,
+      "memory_gb": 64,
+      "disk_tb": 10
+    },
+    {
+      "host_id": "H004",
+      "host_name": "risk-host-01",
+      "ip": "172.16.1.104",
+      "switch_id": "SW002",
+      "vm_list": ["VM006"],
+      "os": "CentOS 7.9",
+      "role": "风控服务节点",
+      "cpu_core": 16,
+      "memory_gb": 64,
+      "disk_tb": 10
+    },
+    {
+      "host_id": "H005",
+      "host_name": "settle-host-01",
+      "ip": "172.16.1.105",
+      "switch_id": "SW003",
+      "vm_list": ["VM007"],
+      "os": "CentOS 7.9",
+      "role": "清算服务节点",
+      "cpu_core": 16,
+      "memory_gb": 64,
+      "disk_tb": 50
+    },
+    {
+      "host_id": "H006",
+      "host_name": "db-master-01",
+      "ip": "172.16.2.101",
+      "switch_id": "SW003",
+      "vm_list": [],
+      "os": "RedHat 8.4",
+      "role": "MySQL主库",
+      "cpu_core": 48,
+      "memory_gb": 256,
+      "disk_tb": 100
+    },
+    {
+      "host_id": "H007",
+      "host_name": "db-slave-01",
+      "ip": "172.16.2.102",
+      "switch_id": "SW003",
+      "vm_list": [],
+      "os": "RedHat 8.4",
+      "role": "MySQL从库",
+      "cpu_core": 48,
+      "memory_gb": 256,
+      "disk_tb": 100
+    },
+    {
+      "host_id": "H008",
+      "host_name": "redis-master-01",
+      "ip": "172.16.2.103",
+      "switch_id": "SW004",
+      "vm_list": [],
+      "os": "CentOS 7.9",
+      "role": "Redis主库",
+      "cpu_core": 16,
+      "memory_gb": 64,
+      "disk_tb": 5
+    },
+    {
+      "host_id": "H009",
+      "host_name": "redis-slave-01",
+      "ip": "172.16.2.104",
+      "switch_id": "SW004",
+      "vm_list": [],
+      "os": "CentOS 7.9",
+      "role": "Redis从库",
+      "cpu_core": 16,
+      "memory_gb": 64,
+      "disk_tb": 5
+    }
+  ],
+  "switches": [
+    {
+      "switch_id": "SW001",
+      "switch_name": "core-switch-01",
+      "ip_segment": "172.16.1.0/24",
+      "role": "核心业务区交换机",
+      "port_count": 48,
+      "status": "normal"
+    },
+    {
+      "switch_id": "SW002",
+      "switch_name": "market-switch-01",
+      "ip_segment": "172.16.1.128/25",
+      "role": "行情服务区交换机",
+      "port_count": 24,
+      "status": "normal"
+    },
+    {
+      "switch_id": "SW003",
+      "switch_name": "db-switch-01",
+      "ip_segment": "172.16.2.0/24",
+      "role": "数据库区交换机",
+      "port_count": 48,
+      "status": "normal"
+    },
+    {
+      "switch_id": "SW004",
+      "switch_name": "cache-switch-01",
+      "ip_segment": "172.16.2.128/25",
+      "role": "缓存区交换机",
+      "port_count": 24,
+      "status": "normal"
+    }
+  ],
+  "ip_port_mapping": [
+    {
+      "source_ip_port": "172.16.0.101:8080",
+      "dest_ip_port": "172.16.0.201:3306",
+      "service_id": "S001",
+      "description": "交易服务→核心数据库（主库）"
+    },
+    {
+      "source_ip_port": "172.16.0.102:8080",
+      "dest_ip_port": "172.16.0.202:3306",
+      "service_id": "S001",
+      "description": "交易服务→核心数据库（从库）"
+    },
+    {
+      "source_ip_port": "172.16.0.103:8081",
+      "dest_ip_port": "172.16.0.203:6379",
+      "service_id": "S002",
+      "description": "行情服务→缓存服务（主库）"
+    },
+    {
+      "source_ip_port": "172.16.0.105:8082",
+      "dest_ip_port": "172.16.0.201:3306",
+      "service_id": "S003",
+      "description": "风控服务→核心数据库"
+    }
+  ]
+}

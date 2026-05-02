@@ -1,0 +1,28 @@
+[
+  {
+    "log_id": "LOG-73E5E3F86E4D",
+    "service_id": "S002",
+    "service_name": "market-data",
+    "host_id": "H002",
+    "host_ip": "172.16.1.102",
+    "trace_id": "TRACE-709F9FBA57774A6D",
+    "timestamp": "2026-01-25T11:00:16.773566",
+    "log_level": "INFO",
+    "content": "[market-data] 正常业务处理完成，请求ID：df3bc58a | trace_id=TRACE-709F9FBA57774A6D",
+    "business_domain": "行情服务",
+    "log_type": "system"
+  },
+  {
+    "log_id": "LOG-9A2D576E08FF",
+    "service_id": "S003",
+    "service_name": "risk-control",
+    "host_id": "H004",
+    "host_ip": "172.16.1.104",
+    "trace_id": "TRACE-77558E8AE40A4221",
+    "timestamp": "2026-01-25T11:25:16.773566",
+    "log_level": "INFO",
+    "content": "[risk-control] 正常业务处理完成，请求ID：3e743f2b | trace_id=TRACE-77558E8AE40A4221",
+    "business_domain": "风控服务",
+    "log_type": "system"
+  }
+]

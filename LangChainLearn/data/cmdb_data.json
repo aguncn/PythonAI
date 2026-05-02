@@ -1,0 +1,33 @@
+{
+  "service_topology": {
+    "SVC_TRADE_001": {
+      "name": "核心交易服务",
+      "dependencies": ["SVC_DB_TRADE_001"],
+      "cluster_id": "CLUSTER_TRADE_001",
+      "ip_list": ["10.10.1.10", "10.10.1.11"]
+    },
+    "SVC_DB_TRADE_001": {
+      "name": "交易数据库服务",
+      "dependencies": [],
+      "cluster_id": "CLUSTER_DB_TRADE_001",
+      "ip_list": ["10.10.1.20", "10.10.1.21"],
+      "db_instance": "mysql-trade-01",
+      "tables": ["trade_order"]
+    }
+  },
+  "host_relation": {
+    "10.10.1.20": {
+      "host_type": "物理机",
+      "switch_ip": "10.10.0.1",
+      "segment": "10.10.1.0/24",
+      "belongs_to": "CLUSTER_DB_TRADE_001"
+    },
+    "10.10.1.10": {
+      "host_type": "虚拟机",
+      "host_ip": "10.10.2.30",
+      "switch_ip": "10.10.0.1",
+      "segment": "10.10.1.0/24",
+      "belongs_to": "CLUSTER_TRADE_001"
+    }
+  }
+}

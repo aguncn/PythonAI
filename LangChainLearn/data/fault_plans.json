@@ -1,0 +1,15 @@
+[
+  {
+    "fault_type": "删除数据库索引",
+    "fault_scene": "核心业务表索引被删除导致查询耗时突增、接口时延升高",
+    "root_cause": "1. 人工误操作删除索引；2. 自动化脚本执行错误删除索引；3. 权限管控不严导致非授权操作",
+    "pre_plan": [
+      "1. 紧急恢复索引：执行CREATE INDEX idx_trade_order_user_id ON trade_order(user_id);",
+      "2. 临时限流：对核心交易接口设置QPS限流，避免数据库过载",
+      "3. 权限回滚：撤销非管理员账号的数据库DROP权限",
+      "4. 监控强化：新增索引存在性监控，索引缺失时立即告警",
+      "5. 数据核对：确认索引恢复后，检查trade_order表查询耗时是否恢复正常"
+    ],
+    "keywords": ["数据库索引", "删除", "查询耗时", "trade_order", "idx_trade_order_user_id"]
+  }
+]

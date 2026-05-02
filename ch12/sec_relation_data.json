@@ -1,0 +1,102 @@
+{
+  "cmdb": [
+    {
+      "service": "trade-service",
+      "cluster": "trade-cluster",
+      "namespace": "sec-trade",
+      "pods": [
+        "trade-service-6f87d5c4b8-9xw2z",
+        "trade-service-6f87d5c4b8-7y3x1"
+      ],
+      "hosts": [
+        "172.16.10.201",
+        "172.16.10.202"
+      ],
+      "db_instance": "quote-db-master",
+      "desc": "委托交易核心服务，双Pod部署"
+    },
+    {
+      "service": "schedule-service",
+      "cluster": "schedule-cluster",
+      "namespace": "sec-schedule",
+      "pods": [
+        "schedule-service-7c98f4d2a1-3y5t7",
+        "schedule-service-7c98f4d2a1-8x6w2"
+      ],
+      "hosts": [
+        "172.16.10.203",
+        "172.16.10.204"
+      ],
+      "desc": "订单同步/清算调度服务，主备模式"
+    }
+  ],
+  "ip_switch": [
+    {
+      "network_segment": "172.16.10.0/24",
+      "switch": "switch-trade-001",
+      "port": "GigabitEthernet0/2",
+      "zone": "trade-zone",
+      "desc": "核心交易区交换机，双机热备"
+    },
+    {
+      "network_segment": "172.16.20.0/24",
+      "switch": "switch-db-001",
+      "port": "GigabitEthernet0/3",
+      "zone": "db-zone",
+      "desc": "数据库区交换机"
+    },
+    {
+      "network_segment": "192.168.10.0/24",
+      "switch": "switch-office-001",
+      "port": "GigabitEthernet0/1",
+      "zone": "office-zone",
+      "desc": "办公区交换机"
+    }
+  ],
+  "vm_host": [
+    {
+      "vm_ip": "172.16.10.201",
+      "vm_name": "vm-trade-01",
+      "host_ip": "10.0.0.101",
+      "host_name": "phy-host-01",
+      "cpu_allocation": "8核",
+      "mem_allocation": "16G"
+    },
+    {
+      "vm_ip": "172.16.20.101",
+      "vm_name": "vm-db-01",
+      "host_ip": "10.0.0.201",
+      "host_name": "phy-db-host-01",
+      "cpu_allocation": "16核",
+      "mem_allocation": "64G"
+    }
+  ],
+  "service_topology": [
+    "client → gateway-service → trade-service → quote-db",
+    "trade-service → clear-service → settle-db",
+    "market-service → quote-db → client"
+  ],
+  "ip_port": [
+    {
+      "pod_ip": "172.16.10.201",
+      "port": 8080,
+      "target_service": "trade-service",
+      "allow_source": "172.16.10.0/24",
+      "desc": "交易服务内部通信端口"
+    },
+    {
+      "pod_ip": "172.16.20.101",
+      "port": 3306,
+      "target_service": "quote-db",
+      "allow_source": "172.16.10.0/24",
+      "desc": "行情数据库端口，仅允许交易服务访问"
+    },
+    {
+      "pod_ip": "192.168.10.101",
+      "port": 80,
+      "target_service": "web-service",
+      "allow_source": "0.0.0.0/0",
+      "desc": "官网Web端口"
+    }
+  ]
+}

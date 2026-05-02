@@ -1,0 +1,51 @@
+[
+  {
+    "fault_id": "case-sec-p0-001",
+    "fault_phenomenon": "K8s pod部分状态不是ready（trade-service Pod异常）",
+    "root_cause": "开盘后委托交易高峰，业务大查询（无索引的订单查询SQL）导致行情数据库连接池耗尽（max_connections=200），交易服务无法建立新连接，触发Pod健康检查失败；同时数据库主机CPU使用率飙升至92%，加剧连接超时",
+    "observability_signs": "委托接口成功率降至28%，P95时延2200ms；trade-service Pod日志报connection pool exhausted；调用链显示trade-service→quote-db超时；db-host-01 CPU使用率92%",
+    "solution": [
+      "1. 临时应急（SRE 5分钟内执行）：① 重启异常trade-service Pod释放连接（kubectl restart pod trade-service-6f87d5c4b8-9xw2z -n sec-trade）；② 临时提升quote-db连接池参数（max_connections从200调整为500）；③ 对慢查询SQL执行kill操作，终止全表扫描请求",
+      "2. 短期优化（开发+SRE 24小时内完成）：① 为entrust_order表的client_id+trade_date字段添加联合索引；② 配置trade-service Pod的资源限制（CPU从4核提升至8核，内存从8G提升至16G）；③ 开启数据库读写分离，将查询请求路由至从库",
+      "3. 长期规划（架构组 1个月内完成）：① 引入分布式缓存（Redis）缓存热门订单数据，减轻数据库压力；② 实现交易服务的水平扩容，根据委托量自动扩缩容；③ 建立慢查询监控告警，提前识别SQL风险"
+    ],
+    "impact_scope": "个人投资者委托下单失败，机构客户API下单失败，影响开盘后交易高峰；行情推送服务正常，不影响投资者查看行情",
+    "sec_industry_requirement": "符合证券行业《证券期货业信息系统安全保障管理办法》，核心交易系统故障恢复时间≤15分钟"
+  },
+  {
+    "fault_id": "case-sec-p0-002",
+    "fault_phenomenon": "删除业务数据库的索引（quote-db的stock_code索引被误删）",
+    "root_cause": "运维人员误操作删除quote-db中stock_info表的stock_code索引，导致行情查询SQL全表扫描，数据库CPU使用率飙升至95%，交易服务查询行情数据超时",
+    "observability_signs": "quote-db主机CPU使用率95%，磁盘IO读写飙升；行情接口时延从150ms升至2000ms；交易服务日志报SQL timeout；委托接口成功率降至40%",
+    "solution": [
+      "1. 紧急恢复（DBA 10分钟内执行）：① 从备份中恢复stock_code索引（CREATE INDEX idx_stock_code ON stock_info(stock_code)）；② 暂停非核心行情查询请求，优先保障交易服务查询；③ 切换行情查询至从库，主库专注交易写入",
+      "2. 整改措施（运维+DBA 7天内完成）：① 建立数据库索引变更审批流程，禁止直接在生产库执行DROP INDEX操作；② 定期备份数据库索引结构，每日校验；③ 对生产库的DML操作进行审计，记录操作人、操作时间和SQL语句"
+    ],
+    "impact_scope": "行情推送延迟，交易服务下单时行情数据获取超时，投资者无法实时看到股票价格，委托下单失败",
+    "sec_industry_requirement": "符合《证券期货业数据安全管理指引》，数据库操作需留痕，变更需审批"
+  },
+  {
+    "fault_id": "case-sec-p0-003",
+    "fault_phenomenon": "宿主机发生故障（phy-host-01硬件故障）",
+    "root_cause": "核心交易宿主机phy-host-01硬盘损坏，导致其上的vm-trade-01虚拟机宕机，trade-service Pod部署在该虚拟机上，Pod全部NotReady，交易服务中断",
+    "observability_signs": "phy-host-01监控失联，vm-trade-01状态down；trade-service Pod全部NotReady；委托接口返回503；告警系统触发P0级告警",
+    "solution": [
+      "1. 应急迁移（SRE 15分钟内执行）：① 将vm-trade-01从故障宿主机迁移至备用宿主机phy-host-02；② 重启trade-service集群，确保双Pod正常运行；③ 切换交易流量至备用Pod，恢复委托功能",
+      "2. 长期保障（运维 30天内完成）：① 对核心交易宿主机进行硬件巡检，更换老化硬盘；② 实现核心服务Pod的跨宿主机部署，避免单点故障；③ 配置宿主机故障自动迁移策略，RTO≤15分钟"
+    ],
+    "impact_scope": "核心交易服务中断，所有投资者无法下单，行情服务正常",
+    "sec_industry_requirement": "符合《证券期货业灾难恢复管理指引》，核心系统RTO≤15分钟，RPO≤5分钟"
+  },
+  {
+    "fault_id": "case-sec-p1-001",
+    "fault_phenomenon": "关闭某个调度实例（schedule-service instance-02宕机）",
+    "root_cause": "订单同步调度实例instance-02因内存溢出宕机，主备切换失败，导致订单数据无法同步至清算系统，影响后续清算交收",
+    "observability_signs": "schedule-service日志报OutOfMemoryError；订单同步任务状态为stopped；清算系统订单数据滞后；告警系统触发P1级告警",
+    "solution": [
+      "1. 应急恢复（运维 30分钟内执行）：① 重启宕机的调度实例instance-02；② 手动触发订单同步任务，补全滞后数据；③ 检查主备切换配置，修复切换失败问题",
+      "2. 优化措施（开发 7天内完成）：① 优化调度任务内存使用，避免内存溢出；② 完善主备切换监控，当主实例异常时自动切换；③ 增加调度任务的重试机制，确保数据一致性"
+    ],
+    "impact_scope": "订单数据同步延迟，清算交收时间延长，不影响实时交易",
+    "sec_industry_requirement": "符合《证券期货业数据治理指引》，数据同步时延≤5分钟"
+  }
+]

@@ -1,0 +1,5 @@
+timestamp,service_id,api_path,request_count,latency_avg_ms,success_rate
+2026-01-26 09:55:00,SVC_TRADE_001,/api/trade/order,1000,50,99.9
+2026-01-26 09:58:00,SVC_TRADE_001,/api/trade/order,1200,2000,85.0
+2026-01-26 10:00:00,SVC_TRADE_001,/api/trade/order,1500,5000,80.0
+2026-01-26 10:00:00,SVC_DB_TRADE_001,/api/db/query/trade_order,1500,2800,82.0

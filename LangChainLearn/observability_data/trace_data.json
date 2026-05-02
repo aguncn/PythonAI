@@ -1,0 +1,449 @@
+[
+  {
+    "trace_id": "TRACE-07694C007CA74909",
+    "span_id": "SPAN-4CB24392A0",
+    "parent_span_id": null,
+    "service_id": "S001",
+    "service_name": "trade-core",
+    "ip": "172.16.0.101",
+    "host_id": "H001",
+    "operation": "/api/trade/cancel",
+    "start_time": "2026-01-25T10:52:16.773566",
+    "duration_ms": 136,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "交易核心",
+      "critical_level": "P0",
+      "user_type": "retail",
+      "region": "south"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T10:52:16.773566",
+        "attributes": {
+          "message": "operation started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T10:52:16.909566",
+        "attributes": {
+          "message": "operation completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-07694C007CA74909",
+    "span_id": "SPAN-C4617518DC",
+    "parent_span_id": "SPAN-4CB24392A0",
+    "service_id": "S003",
+    "service_name": "risk-control",
+    "ip": "172.16.0.105",
+    "host_id": "H004",
+    "operation": "/api/risk/alert",
+    "start_time": "2026-01-25T10:52:16.793566",
+    "duration_ms": 64,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "风控服务",
+      "critical_level": "P0",
+      "dependency_type": "direct"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T10:52:16.793566",
+        "attributes": {
+          "message": "dependency call started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T10:52:16.857566",
+        "attributes": {
+          "message": "dependency call completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-07694C007CA74909",
+    "span_id": "SPAN-C93774F73A",
+    "parent_span_id": "SPAN-4CB24392A0",
+    "service_id": "S004",
+    "service_name": "settlement",
+    "ip": "172.16.0.106",
+    "host_id": "H005",
+    "operation": "/api/settle/reconcile",
+    "start_time": "2026-01-25T10:52:16.793566",
+    "duration_ms": 114,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "清算服务",
+      "critical_level": "P1",
+      "dependency_type": "direct"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T10:52:16.793566",
+        "attributes": {
+          "message": "dependency call started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T10:52:16.907566",
+        "attributes": {
+          "message": "dependency call completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-07694C007CA74909",
+    "span_id": "SPAN-9E78116F30",
+    "parent_span_id": "SPAN-4CB24392A0",
+    "service_id": "S005",
+    "service_name": "mysql-cluster",
+    "ip": "172.16.0.202",
+    "host_id": "H007",
+    "operation": "/api/db/query",
+    "start_time": "2026-01-25T10:52:16.793566",
+    "duration_ms": 78,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "核心数据库",
+      "critical_level": "P0",
+      "dependency_type": "direct"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T10:52:16.793566",
+        "attributes": {
+          "message": "dependency call started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T10:52:16.871566",
+        "attributes": {
+          "message": "dependency call completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-B90177ACD72146D6",
+    "span_id": "SPAN-20829CC34C",
+    "parent_span_id": null,
+    "service_id": "S002",
+    "service_name": "market-data",
+    "ip": "172.16.0.103",
+    "host_id": "H002",
+    "operation": "/api/market/trend",
+    "start_time": "2026-01-25T10:22:16.773566",
+    "duration_ms": 150,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "行情服务",
+      "critical_level": "P0",
+      "user_type": "institutional",
+      "region": "east"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T10:22:16.773566",
+        "attributes": {
+          "message": "operation started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T10:22:16.923566",
+        "attributes": {
+          "message": "operation completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-B90177ACD72146D6",
+    "span_id": "SPAN-F79302BC67",
+    "parent_span_id": "SPAN-20829CC34C",
+    "service_id": "S005",
+    "service_name": "mysql-cluster",
+    "ip": "172.16.0.202",
+    "host_id": "H006",
+    "operation": "/api/db/write",
+    "start_time": "2026-01-25T10:22:16.793566",
+    "duration_ms": 57,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "核心数据库",
+      "critical_level": "P0",
+      "dependency_type": "direct"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T10:22:16.793566",
+        "attributes": {
+          "message": "dependency call started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T10:22:16.850566",
+        "attributes": {
+          "message": "dependency call completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-B927D2DD07E14FA2",
+    "span_id": "SPAN-DD3679D706",
+    "parent_span_id": null,
+    "service_id": "S003",
+    "service_name": "risk-control",
+    "ip": "172.16.0.105",
+    "host_id": "H004",
+    "operation": "/api/risk/limit",
+    "start_time": "2026-01-25T11:23:16.773566",
+    "duration_ms": 110,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "风控服务",
+      "critical_level": "P0",
+      "user_type": "retail",
+      "region": "south"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T11:23:16.773566",
+        "attributes": {
+          "message": "operation started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T11:23:16.883566",
+        "attributes": {
+          "message": "operation completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-B927D2DD07E14FA2",
+    "span_id": "SPAN-06DB44D00F",
+    "parent_span_id": "SPAN-DD3679D706",
+    "service_id": "S005",
+    "service_name": "mysql-cluster",
+    "ip": "172.16.0.201",
+    "host_id": "H006",
+    "operation": "/api/db/transaction",
+    "start_time": "2026-01-25T11:23:16.793566",
+    "duration_ms": 98,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "核心数据库",
+      "critical_level": "P0",
+      "dependency_type": "direct"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T11:23:16.793566",
+        "attributes": {
+          "message": "dependency call started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T11:23:16.891566",
+        "attributes": {
+          "message": "dependency call completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-B927D2DD07E14FA2",
+    "span_id": "SPAN-85DB8C7EA4",
+    "parent_span_id": "SPAN-DD3679D706",
+    "service_id": "S006",
+    "service_name": "redis-cache",
+    "ip": "172.16.0.203",
+    "host_id": "H009",
+    "operation": "/api/cache/delete",
+    "start_time": "2026-01-25T11:23:16.793566",
+    "duration_ms": 195,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "缓存服务",
+      "critical_level": "P1",
+      "dependency_type": "direct"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T11:23:16.793566",
+        "attributes": {
+          "message": "dependency call started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T11:23:16.988566",
+        "attributes": {
+          "message": "dependency call completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-1EBD307945F44A93",
+    "span_id": "SPAN-FD3D3F9B6B",
+    "parent_span_id": null,
+    "service_id": "S004",
+    "service_name": "settlement",
+    "ip": "172.16.0.106",
+    "host_id": "H005",
+    "operation": "/api/settle/reconcile",
+    "start_time": "2026-01-25T11:23:16.773566",
+    "duration_ms": 65,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "清算服务",
+      "critical_level": "P1",
+      "user_type": "retail",
+      "region": "north"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T11:23:16.773566",
+        "attributes": {
+          "message": "operation started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T11:23:16.838566",
+        "attributes": {
+          "message": "operation completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-1EBD307945F44A93",
+    "span_id": "SPAN-F40B951838",
+    "parent_span_id": "SPAN-FD3D3F9B6B",
+    "service_id": "S005",
+    "service_name": "mysql-cluster",
+    "ip": "172.16.0.201",
+    "host_id": "H007",
+    "operation": "/api/db/write",
+    "start_time": "2026-01-25T11:23:16.793566",
+    "duration_ms": 118,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "核心数据库",
+      "critical_level": "P0",
+      "dependency_type": "direct"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T11:23:16.793566",
+        "attributes": {
+          "message": "dependency call started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T11:23:16.911566",
+        "attributes": {
+          "message": "dependency call completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-1EBD307945F44A93",
+    "span_id": "SPAN-4BC13D39FA",
+    "parent_span_id": "SPAN-FD3D3F9B6B",
+    "service_id": "S006",
+    "service_name": "redis-cache",
+    "ip": "172.16.0.204",
+    "host_id": "H009",
+    "operation": "/api/cache/get",
+    "start_time": "2026-01-25T11:23:16.793566",
+    "duration_ms": 198,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "缓存服务",
+      "critical_level": "P1",
+      "dependency_type": "direct"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T11:23:16.793566",
+        "attributes": {
+          "message": "dependency call started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T11:23:16.991566",
+        "attributes": {
+          "message": "dependency call completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "TRACE-A3EF48377CB7485D",
+    "span_id": "SPAN-FA2AC08FE7",
+    "parent_span_id": null,
+    "service_id": "S006",
+    "service_name": "redis-cache",
+    "ip": "172.16.0.204",
+    "host_id": "H009",
+    "operation": "/api/cache/set",
+    "start_time": "2026-01-25T11:27:16.773566",
+    "duration_ms": 285,
+    "status": "SUCCESS",
+    "tags": {
+      "business_domain": "缓存服务",
+      "critical_level": "P1",
+      "user_type": "institutional",
+      "region": "north"
+    },
+    "events": [
+      {
+        "name": "start",
+        "timestamp": "2026-01-25T11:27:16.773566",
+        "attributes": {
+          "message": "operation started"
+        }
+      },
+      {
+        "name": "end",
+        "timestamp": "2026-01-25T11:27:17.058566",
+        "attributes": {
+          "message": "operation completed"
+        }
+      }
+    ]
+  }
+]

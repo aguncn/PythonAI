@@ -1,0 +1,26 @@
+[
+  {
+    "alert_id": "ALERT_001",
+    "alert_name": "核心交易接口响应时延突增",
+    "service_id": "SVC_TRADE_001",
+    "service_name": "核心交易服务",
+    "ip": "10.10.1.10",
+    "cluster_id": "CLUSTER_TRADE_001",
+    "trace_id": "TRACE_20260126_001",
+    "alert_time": "2026-01-26 10:00:00",
+    "alert_level": "CRITICAL",
+    "alert_content": "核心交易接口/api/trade/order响应时延从50ms升至5000ms，成功率从99.9%降至80%"
+  },
+  {
+    "alert_id": "ALERT_002",
+    "alert_name": "数据库查询耗时超限",
+    "service_id": "SVC_DB_TRADE_001",
+    "service_name": "交易数据库服务",
+    "ip": "10.10.1.20",
+    "cluster_id": "CLUSTER_DB_TRADE_001",
+    "trace_id": "TRACE_20260126_001",
+    "alert_time": "2026-01-26 09:58:00",
+    "alert_level": "CRITICAL",
+    "alert_content": "trade_order表查询耗时从10ms升至3000ms，数据库连接池使用率95%"
+  }
+]

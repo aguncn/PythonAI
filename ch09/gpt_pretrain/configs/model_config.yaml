@@ -1,0 +1,8 @@
+model:
+  vocab_size: 100277        # cl100k_base固定值
+  d_model: 256              # 可调整
+  n_head: 8                 # d_model需能被n_head整除
+  n_layers: 4               # 可调整
+  max_seq_len: 256          # 可调整
+  dropout: 0.1
+  bias: True

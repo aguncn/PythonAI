@@ -1,0 +1,37 @@
+{
+  "service_topology": {
+    "SVC_TRADE_001": {
+      "name": "核心交易服务",
+      "dependencies": ["SVC_DB_TRADE_001"],
+      "cluster_id": "CLUSTER_TRADE_001",
+      "ip_list": ["10.10.1.10", "10.10.1.11"]
+    },
+    "SVC_DB_TRADE_001": {
+      "name": "交易数据库服务",
+      "dependencies": [],
+      "cluster_id": "CLUSTER_DB_TRADE_001",
+      "ip_list": ["10.10.1.20", "10.10.1.21"],
+      "db_instance": "mysql-trade-01",
+      "tables": ["trade_order"]
+    },
+    "SVC_MARKET_001": {
+      "name": "行情推送服务",
+      "dependencies": [],
+      "cluster_id": "CLUSTER_MARKET_001",
+      "ip_list": ["10.10.2.31", "10.10.2.32"],
+      "host_relation": {"vm_ip": ["10.10.2.31", "10.10.2.32"], "host_ip": "10.10.2.30"}
+    },
+    "SVC_PAY_001": {
+      "name": "支付清算服务",
+      "dependencies": ["SVC_DB_PAY_001"],
+      "cluster_id": "CLUSTER_PAY_001",
+      "ip_list": ["10.10.3.40"],
+      "k8s_info": {"namespace": "pay", "pod_name": "pay-service-789f7d6589-2x78j", "node_ip": "10.10.3.40"}
+    }
+  },
+  "host_relation": {
+    "10.10.1.20": {"host_type": "物理机", "switch_ip": "10.10.0.1", "segment": "10.10.1.0/24"},
+    "10.10.2.30": {"host_type": "宿主机", "switch_ip": "10.10.0.2", "segment": "10.10.2.0/24"},
+    "10.10.3.40": {"host_type": "K8s节点", "switch_ip": "10.10.0.3", "segment": "10.10.3.0/24"}
+  }
+}
